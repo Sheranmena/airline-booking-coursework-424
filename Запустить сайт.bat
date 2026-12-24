@@ -1,6 +1,12 @@
 @echo off
 chcp 65001 >nul
 set "ROOT=%~dp0"
+if not exist "%ROOT%src\AirlineBooking424.csproj" (
+  echo This file was started from inside the ZIP archive.
+  echo Extract the entire archive first, then run this file from the extracted folder.
+  pause
+  exit /b 1
+)
 cd /d "%ROOT%"
 where dotnet >nul 2>nul
 if errorlevel 1 (
@@ -25,3 +31,4 @@ echo If the app reports a LocalDB error, install SQL Server Express LocalDB.
 start "" /b powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "%ROOT%open-site.ps1"
 dotnet run --no-restore --project "%ROOT%src\AirlineBooking424.csproj" --launch-profile http
 if errorlevel 1 pause
+
