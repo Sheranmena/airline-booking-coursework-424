@@ -1,0 +1,7 @@
+@model AirlineBooking424.Models.Booking
+@{ ViewData["Title"] = "Бронь №" + Model.Id; }
+<h1>Бронь №@Model.Id</h1><p>Статус: <strong>@Model.Status</strong>. Класс: @Model.ServiceClass. Мест: @Model.SeatCount. Сумма: @Model.TotalPrice.ToString("N0") ₽.</p>
+<div class="alert alert-info">Выкуп билетов выполняется в кассе авиакомпании. После подтверждения продажи бронь должна быть закрыта маркетинговой системой.</div>
+<ul>@foreach(var leg in Model.Legs){<li>@leg.Flight.Number: @leg.Flight.Origin — @leg.Flight.Destination, @leg.TravelDate.ToString("dd.MM.yyyy")</li>}</ul>
+@if(TempData["Error"] is string err){<p class="text-danger">@err</p>} @if(TempData["Message"] is string msg){<p class="text-success">@msg</p>}
+@if(Model.Status == "Reserved"){<form asp-action="Cancel" asp-route-id="@Model.Id" method="post"><button class="btn btn-outline-danger">Отменить бронь</button></form>}

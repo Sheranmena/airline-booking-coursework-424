@@ -1,0 +1,7 @@
+@model AirlineBooking424.Models.LoginModel
+@{ ViewData["Title"] = "Вход"; }
+<h1>Вход в личный кабинет</h1><form asp-action="Login" method="post" class="col-md-6">
+<input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" /><div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<label asp-for="Email" class="form-label">Электронная почта</label><input asp-for="Email" class="form-control" />
+<label asp-for="Password" class="form-label mt-3">Пароль</label><input asp-for="Password" type="password" class="form-control" />
+<button class="btn btn-primary mt-3">Войти</button></form>

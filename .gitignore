@@ -1,0 +1,10 @@
+# .NET build output
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# Local configuration and generated packages
+src/appsettings.Development.json
+Комплект курсового проекта.zip

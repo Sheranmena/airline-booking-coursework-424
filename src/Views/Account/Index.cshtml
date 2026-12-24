@@ -1,0 +1,4 @@
+@model AirlineBooking424.Models.Customer
+@{ ViewData["Title"] = "Личный счёт"; }
+<h1>Личный счёт</h1><p>Клиент: @Model.FullName</p><dl class="row"><dt class="col-sm-4">Налётано километров с начала года</dt><dd class="col-sm-8">@Model.AnnualAirKilometers</dd><dt class="col-sm-4">Премиальные очки</dt><dd class="col-sm-8">@Model.RewardPoints</dd></dl>
+<a asp-action="Profile" class="btn btn-outline-primary">Изменить контактные данные</a>

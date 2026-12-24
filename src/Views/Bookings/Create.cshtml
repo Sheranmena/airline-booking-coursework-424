@@ -1,0 +1,14 @@
+@model AirlineBooking424.Models.BookingModel
+@using AirlineBooking424.Models
+@{ ViewData["Title"] = "Бронирование"; var flights = (IEnumerable<Flight>)ViewBag.Flights; }
+<h1>Бронирование билетов</h1><p>Для билета туда и обратно укажите два рейса и две даты. Сумма рассчитывается до сохранения брони.</p>
+<form asp-action="Create" method="post" class="col-lg-8"><div asp-validation-summary="All" class="text-danger"></div>
+<label class="form-label">Рейс туда</label><select asp-for="OutboundFlightId" class="form-select"><option value="">Выберите рейс</option>@foreach(var f in flights){<option value="@f.Id">@f.Number · @f.Origin — @f.Destination · @f.DepartureUtc.ToLocalTime().ToString("dd.MM HH:mm") · @f.EconomyFare ₽</option>}</select>
+<label asp-for="OutboundDate" class="form-label mt-3">Дата вылета</label><input asp-for="OutboundDate" type="date" class="form-control" />
+<label asp-for="ReturnFlightId" class="form-label mt-3">Обратный рейс (необязательно)</label><select asp-for="ReturnFlightId" class="form-select"><option value="">Только в одну сторону</option>@foreach(var f in flights){<option value="@f.Id">@f.Number · @f.Origin — @f.Destination · @f.DepartureUtc.ToLocalTime().ToString("dd.MM HH:mm")</option>}</select>
+<label asp-for="ReturnDate" class="form-label mt-3">Дата обратного вылета</label><input asp-for="ReturnDate" type="date" class="form-control" />
+<label asp-for="ServiceClass" class="form-label mt-3">Класс обслуживания</label><select asp-for="ServiceClass" class="form-select"><option value="Economy">Эконом</option><option value="VIP">VIP</option></select>
+<label asp-for="SeatCount" class="form-label mt-3">Количество мест</label><input asp-for="SeatCount" class="form-control" />
+<div class="form-check mt-3"><input asp-for="UseRewards" class="form-check-input" /><label asp-for="UseRewards" class="form-check-label">Использовать очки для бесплатного перелёта (1000 очков за место и сегмент)</label></div>
+<div class="form-check mt-2"><input asp-for="UpgradeWithRewards" class="form-check-input" /><label asp-for="UpgradeWithRewards" class="form-check-label">Повысить класс до VIP за 500 очков за место и сегмент; тариф остаётся экономическим</label></div>
+<button class="btn btn-primary mt-3">Подтвердить бронь</button></form>

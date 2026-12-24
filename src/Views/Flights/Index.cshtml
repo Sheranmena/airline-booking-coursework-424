@@ -1,0 +1,12 @@
+@model IEnumerable<AirlineBooking424.Models.Flight>
+@{ ViewData["Title"] = "Расписание рейсов"; }
+<h1>Расписание рейсов</h1>
+<form method="get" class="row g-2 mb-4">
+  <div class="col"><input class="form-control" name="origin" value="@ViewBag.Origin" placeholder="Откуда" /></div>
+  <div class="col"><input class="form-control" name="destination" value="@ViewBag.Destination" placeholder="Куда" /></div>
+  <div class="col"><input class="form-control" type="date" name="date" value="@ViewBag.Date" /></div>
+  <div class="col-auto"><button class="btn btn-primary">Найти рейсы</button></div>
+</form>
+<div class="table-responsive"><table class="table table-striped align-middle"><thead><tr><th>Рейс</th><th>Маршрут</th><th>Вылет</th><th>Прилёт</th><th>Эконом</th><th>VIP</th><th>Статус</th></tr></thead><tbody>
+@foreach (var f in Model) { <tr><td>@f.Number</td><td>@f.Origin — @f.Destination</td><td>@f.DepartureUtc.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td><td>@f.ArrivalUtc.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td><td>@f.EconomyFare.ToString("N0") ₽ (@f.EconomyCapacity мест)</td><td>@f.VipFare.ToString("N0") ₽ (@f.VipCapacity мест)</td><td>@f.Status</td></tr> }
+</tbody></table></div>
