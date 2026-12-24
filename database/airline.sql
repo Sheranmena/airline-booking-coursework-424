@@ -1,4 +1,4 @@
-﻿/* SQL Server 2019+ / EF Core 9. Execute in SSMS against the current database. */
+/* SQL Server 2019+, запускать в SSMS. */
 IF DB_ID(N'AirlineBooking424') IS NULL CREATE DATABASE AirlineBooking424;
 GO
 USE AirlineBooking424;
@@ -57,7 +57,7 @@ CREATE TABLE dbo.BookingLegs (
 );
 CREATE INDEX IX_BookingLegs_FlightId_TravelDate ON dbo.BookingLegs(FlightId, TravelDate);
 GO
-/* учебные расписание и тарифы; вылеты заданы на 2027 год */
+/* Учебное расписание и тарифы. */
 INSERT dbo.Flights(Number,Origin,Destination,DepartureUtc,ArrivalUtc,EconomyCapacity,VipCapacity,EconomyFare,VipFare,Status) VALUES
 (N'АВ101',N'Санкт-Петербург',N'Москва','2027-01-15T07:00:00', '2027-01-15T08:30:00',120,12,6500,18500,N'По расписанию'),
 (N'АВ102',N'Москва',N'Санкт-Петербург','2027-01-15T18:00:00', '2027-01-15T19:30:00',120,12,6800,19000,N'По расписанию'),

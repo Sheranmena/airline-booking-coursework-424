@@ -17,11 +17,11 @@ def arrow(d,a,b,label=None):
  if label: d.text(((a[0]+b[0])//2,(a[1]+b[1])//2-24),label,font=font(17),fill='#334e68',anchor='mm')
 def save(im,n): im.save(OUT/n,dpi=(180,180))
 
-# UML use cases
+# Варианты использования
 im,d=base(1700,920,'Диаграмма вариантов использования')
 d.rounded_rectangle((300,110,1360,850),radius=18,outline='#244e70',width=4)
 d.text((830,130),'Web-сайт авиакомпании',font=font(25,True),fill='#16324f',anchor='ma')
-# actors
+# Участники системы
 for x,y,label in [(130,315,'Посетитель'),(1540,610,'Клиент')]:
  d.ellipse((x-20,y-95,x+20,y-55),outline='#182b3a',width=4); d.line((x,y-55,x,y+35),fill='#182b3a',width=4); d.line((x-45,y-15,x+45,y-15),fill='#182b3a',width=4); d.line((x,y+35,x-38,y+85),fill='#182b3a',width=4); d.line((x,y+35,x+38,y+85),fill='#182b3a',width=4); d.text((x,y+105),label,font=font(20,True),fill='#14212b',anchor='ma')
 cases=[(590,260,'Просмотр расписания'),(590,420,'Поиск рейса'),(590,580,'Регистрация / вход'),(1070,220,'Просмотр счёта'),(1070,370,'Изменение профиля'),(1070,520,'Бронирование'),(1070,670,'Просмотр своих броней'),(1070,800,'Отмена своей брони')]
@@ -30,20 +30,20 @@ for y in [260,420,580]: arrow(d,(180,y),(400,y))
 for y in [220,370,520,670,800]: arrow(d,(1490,610),(1260,y))
 save(im,'use_cases.png')
 
-# Sequence diagram
+# Диаграмма последовательности
 im,d=base(1700,900,'Последовательность создания брони')
 xs=[160,480,810,1140,1480]; labels=['Клиент','Razor View','BookingsController','AirlineDbContext','SQL Server']
 for x,l in zip(xs,labels): box(d,(x-115,105,x+115,165),l,size=18); d.line((x,165,x,820),fill='#9aa9b5',width=2)
 msgs=[(0,1,'Ввести параметры рейса'),(1,2,'POST /Bookings/Create + token'),(2,3,'Проверить рейсы и клиента'),(3,4,'Выбрать рейсы, остаток, очки'),(4,3,'Данные рейса и занятости'),(3,2,'Модель и результат проверки'),(2,3,'Создать Booking + BookingLeg'),(3,4,'SaveChanges в транзакции'),(4,3,'Подтверждение записи'),(3,2,'Commit'),(2,1,'Redirect к деталям'),(1,0,'Показать номер, сумму и статус')]
 y=225
 for a,b,t in msgs:
- # responses use left-pointing arrow
+ # Ответ направлен влево
  if b<a: arrow(d,(xs[a],y),(xs[b],y),t)
  else: arrow(d,(xs[a],y),(xs[b],y),t)
  y+=48
 save(im,'sequence_booking.png')
 
-# Booking algorithm flowchart
+# Алгоритм оформления брони
 im,d=base(1250,1500,'Алгоритм оформления заявки')
 box(d,(360,100,890,180),'Начало: POST с данными брони',size=22)
 box(d,(360,235,890,315),'Проверить вход, поля, класс и даты',size=21); arrow(d,(625,180),(625,235))
@@ -58,7 +58,7 @@ box(d,(430,1250,820,1330),'Рассчитать тариф, сохранить\n
 box(d,(430,1380,820,1450),'Показать детали брони'); arrow(d,(625,1330),(625,1380))
 save(im,'booking_flow.png')
 
-# Fare algorithm
+# Алгоритм расчёта тарифа
 im,d=base(1400,1250,'Алгоритм расчёта тарифа и очков')
 box(d,(430,100,970,180),'Получить класс, сегменты, места, флаги очков',size=21)
 d.polygon([(700,250),(950,340),(700,430),(450,340)],fill='#fff9e8',outline='#a87500'); d.text((700,340),'Выбран бесплатный\nперелёт?',font=font(21,True),fill='#14212b',anchor='mm'); arrow(d,(700,180),(700,250))
@@ -72,7 +72,7 @@ arrow(d,(1130,890),(900,1010))
 box(d,(470,1150,930,1225),'При успехе списать очки и сохранить итог',size=20); arrow(d,(700,1090),(700,1150))
 save(im,'fare_flow.png')
 
-# ER diagram
+# Модель базы данных
 im,d=base(1650,1300,'ER-модель базы данных')
 entities={
  'Customers':(80,230,510,750,['PK Id','FullName','Email (UNIQUE)','PasswordHash','Role','RewardPoints','AnnualAirKilometers']),
@@ -87,4 +87,3 @@ arrow(d,(510,430),(620,430),'1 : N')
 arrow(d,(1060,450),(1180,450),'1 : N')
 arrow(d,(1380,700),(1380,780),'N : 1')
 save(im,'er_model.png')
-
